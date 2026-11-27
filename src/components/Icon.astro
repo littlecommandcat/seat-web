@@ -1,0 +1,17 @@
+---
+const { name } = Astro.props;
+const paths: Record<string, string> = {
+  grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M16 3a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-3.87 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  upload: 'M12 16V3 M7 8l5-5 5 5 M3 15v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5',
+  download: 'M12 3v13 M7 11l5 5 5-5 M3 16v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4',
+  arrow: 'M5 12h14 M14 7l5 5-5 5', chevron: 'm9 6 6 6-6 6', down: 'M12 5v14 m-5-5 5 5 5-5',
+  help: 'M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4 M12 17h.01 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  layout: 'M3 3h18v18H3z M3 9h18 M9 9v12', seat: 'M6 3h12v10H6z M4 13h16v5H4z M6 18v3 M18 18v3',
+  shield: 'M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z m-4 9 3 3 5-6', sliders: 'M4 7h9 M17 7h3 M4 17h3 M11 17h9 M13 4v6 M7 14v6',
+  undo: 'M3 10h12a6 6 0 0 1 0 12 M3 10l5-5 M3 10l5 5', shuffle: 'm3 3 18 18 M16 21h5v-5 M3 21l7-7 M14 10l7-7 M16 3h5v5',
+  edit: 'm16 3 5 5-12 12H4v-5z M14 5l5 5', search: 'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0', plus: 'M12 5v14 M5 12h14',
+  bulb: 'M9 18h6 M9 21h6 M8 14a6 6 0 1 1 8 0l-1 1v1H9v-1z', move: 'M12 3v18 M3 12h18 m-9-9-3 3 m3-3 3 3 m-3 15-3-3 m3 3 3-3 M3 12l3-3 m-3 3 3 3 m15-3-3-3 m3 3-3 3',
+};
+---
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] || paths.grid} /></svg>

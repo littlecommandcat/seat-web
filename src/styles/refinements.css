@@ -1,0 +1,261 @@
+.app-shell {
+  margin-left: 0;
+}
+
+.number-form .form-row {
+  margin-top: 8px;
+}
+
+.number-form input {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+}
+
+.number-form .button {
+  width: auto;
+}
+
+.roster-row {
+  display: flex;
+  align-items: center;
+}
+
+.roster-row .roster-person {
+  flex: 1;
+  min-width: 0;
+}
+
+.remove-number {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  padding: 6px 8px;
+  color: #777;
+  font-size: 18px;
+}
+
+main {
+  max-width: 1280px;
+  padding-bottom: 12px;
+}
+
+.topbar {
+  padding-inline: max(24px, calc((100vw - 1196px) / 2));
+}
+
+.page-heading {
+  align-items: center;
+  gap: 24px;
+}
+
+.file-actions {
+  padding-top: 0;
+  flex-shrink: 0;
+}
+
+.editor-layout {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.panel-heading p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #767676;
+}
+
+.range-form label,
+.search-box input,
+.roster-tabs button,
+.number-label {
+  font-size: 12px;
+}
+
+.roster-tip p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #747474;
+  letter-spacing: .02em;
+  text-wrap: pretty;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.roster-tip p span {
+  display: block;
+}
+
+.roster-column-label,
+.person-position,
+.canvas-footer,
+.text-button,
+.view-label {
+  font-size: 11px;
+}
+
+.canvas-toolbar {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar-actions {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.canvas-footer {
+  flex-wrap: wrap;
+  row-gap: 12px;
+  line-height: 1.8;
+}
+
+.legend {
+  flex-wrap: wrap;
+}
+
+.seat.blocked {
+  cursor: pointer;
+}
+
+.seat-caption {
+  font-size: 10px;
+}
+
+.page-footer {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  line-height: 1.8;
+}
+
+.toast {
+  left: 50%;
+  width: max-content;
+  line-height: 1.8;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+dialog {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+
+#help-dialog {
+  width: 540px;
+}
+
+.dialog-heading {
+  margin-bottom: 16px;
+}
+
+.dialog-intro {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: #777;
+  line-height: 1.8;
+}
+
+.help-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: steps;
+}
+
+.help-steps li {
+  counter-increment: steps;
+  position: relative;
+  padding: 0 0 20px 40px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.help-steps li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.help-steps li::before {
+  content: counter(steps, decimal-leading-zero);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 12px;
+  color: #999;
+  line-height: 2;
+  font-variant-numeric: tabular-nums;
+}
+
+.help-steps h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.help-steps p,
+.form-help p {
+  margin: 0;
+  color: #747474;
+  font-size: 12px;
+  line-height: 1.95;
+  text-wrap: pretty;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.help-steps p + p,
+.form-help p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+}
+
+@media (max-width: 760px) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-heading {
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .file-actions {
+    padding-top: 0;
+  }
+
+  .seat-grid {
+    min-width: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .seat-canvas {
+    padding-inline: 12px;
+  }
+
+  .seat {
+    min-width: 0;
+    min-height: 65px;
+  }
+
+  .seat strong {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .summary-item strong {
+    white-space: nowrap;
+  }
+
+  dialog {
+    padding: 24px 20px;
+  }
+}

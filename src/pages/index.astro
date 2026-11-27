@@ -1,0 +1,65 @@
+---
+import '../styles/index.css';
+import '../styles/refinements.css';
+import Icon from '../components/Icon.astro';
+---
+
+<html lang="zh-Hant">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="簡單、直覺的座位安排工具自由編排、隨機排位，輕鬆匯入與匯出" />
+		<title>座位編排</title>
+	</head>
+	<body>
+    <div class="app-shell">
+      <header class="topbar"><button class="help-button" id="help-button"><Icon name="help" /><span>使用說明</span></button></header>
+      <main>
+        <section class="page-heading">
+          <div class="file-actions"><button class="button" id="import-button"><Icon name="upload" />匯入配置</button><button class="button dark" id="export-button"><Icon name="download" />匯出配置<Icon name="arrow" /></button></div>
+          <input type="file" id="import-file" accept=".json,application/json" hidden />
+        </section>
+        <section class="summary-strip" aria-label="座位統計">
+          <div class="summary-item"><span class="stat-icon"><Icon name="layout" /></span><div><span class="stat-label">座位總數</span><strong id="stat-total">36 <small>席</small></strong></div></div>
+          <div class="summary-item"><span class="stat-icon"><Icon name="users" /></span><div><span class="stat-label">已安排人數</span><strong id="stat-assigned">30 <small>人</small></strong></div></div>
+          <div class="summary-item"><span class="stat-icon"><Icon name="seat" /></span><div><span class="stat-label">可用空位</span><strong id="stat-empty">06 <small>席</small></strong></div></div>
+          <div class="summary-status"><span class="save-dot"></span><span id="save-status">所有變更已自動儲存</span><span class="local-tag">LOCAL</span></div>
+        </section>
+        <div class="editor-layout">
+          <section class="seating-panel"><div class="panel-heading"><div><h2><span class="outline-tag">座位表</span></h2><p id="layout-dimensions">6 × 6 · 共 36 個座位</p></div><button class="icon-button" id="settings-button" aria-label="編輯教室設定"><Icon name="sliders" /></button></div>
+            <div class="canvas-toolbar"><div class="view-label"><Icon name="grid" /><span>教室視角</span></div><div class="toolbar-actions"><button id="undo-button" class="text-button" disabled><Icon name="undo" />復原</button><span class="divider"></span><button id="block-button" class="text-button" aria-pressed="false"><Icon name="shield" />禁位設定</button><button id="shuffle-button" class="text-button"><Icon name="shuffle" />隨機排位</button></div></div>
+            <div class="seat-canvas"><div class="front-label"><span></span>教室前方<span></span></div><div class="teacher-desk">講 台<span>FRONT OF CLASSROOM</span></div><div id="seat-grid" class="seat-grid" aria-label="座位配置"></div></div>
+            <div class="canvas-footer"><div class="legend"><span><i class="occupied-key"></i>已安排</span><span><i class="empty-key"></i>空位</span><span><i class="selected-key"></i>已選取</span><span id="blocked-count">0 席禁用</span></div><span class="drag-hint"><Icon name="move" /><span id="canvas-hint">拖曳座位即可交換位置</span></span></div>
+          </section>
+          <aside class="roster-panel">
+            <div class="roster-heading"><div><h2>座號設定 <span id="roster-count">30</span></h2></div><Icon name="users" /></div>
+            <form id="range-form" class="range-form">
+              <div class="form-row"><label>起始座號<input id="range-start" type="number" min="1" max="999" value="1" required /></label><span class="range-dash" aria-hidden="true">—</span><label>結束座號<input id="range-end" type="number" min="1" max="999" value="30" required /></label></div>
+              <button class="button dark" type="submit"><Icon name="plus" />套用座號範圍</button>
+            </form>
+            <form id="number-form" class="range-form number-form"><label for="number-input">手動新增座號</label><div class="form-row"><input id="number-input" type="number" min="1" max="999" step="1" placeholder="輸入座號" required /><button class="button dark" type="submit">新增</button></div></form>
+            <label class="search-box"><Icon name="search" /><input id="search" aria-label="搜尋座號" placeholder="搜尋座號…" autocomplete="off" /><kbd>/</kbd></label>
+            <div class="roster-tabs"><button class="selected" data-filter="all">全部座號 <span id="all-count">30</span></button><button data-filter="waiting">未安排 <span id="waiting-count">0</span></button></div>
+            <div class="roster-column-label"><span>座號</span><span>位置</span></div><div id="roster-list" class="roster-list"></div>
+            <div class="roster-tip"><Icon name="bulb" /><p><span>拖曳座號即可安排位置</span><span>移動與交換僅限拖曳操作</span></p></div>
+          </aside>
+        </div>
+        <footer class="page-footer"><a href="https://github.com/littlecommandcat" target="_blank" rel="noopener noreferrer">Made by littlecommandcat with AI</a></footer>
+      </main>
+    </div>
+    <div id="toast" role="status" class="toast"></div>
+    <dialog id="settings-dialog" aria-labelledby="settings-title"><form id="settings-form"><div class="dialog-heading"><h2 id="settings-title">教室設定</h2><button type="button" class="close-dialog" aria-label="關閉">×</button></div><label>配置名稱<input name="title" maxlength="40" required /></label><div class="form-help"><p>固定 6 排 × 6 列，共 36 席</p><p>若有不使用的位置，請在座位表開啟「禁位設定」</p></div><button class="button dark" type="submit">儲存設定</button></form></dialog>
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-heading"><h2 id="help-title">使用說明</h2><button class="close-dialog" aria-label="關閉">×</button></div>
+      <ol class="help-steps">
+        <li><h3>管理座號列表</h3><p>可套用座號範圍，或輸入單一座號後按「新增」座號為 1～999 的整數，最多 200 個，不可重複。</p><p>新增座號會放在「未安排」按座號旁的 × 可移除，已安排的座位也會清空重新套用範圍會取代目前列表。</p></li>
+        <li><h3>拖曳排位</h3><p>將座位或右側座號拖曳到目標位置，即可移動或交換點選只會選取座位，不會改變位置。</p><p>若將未安排座號放入已有人的位置，原座號會移至「未安排」。</p></li>
+        <li><h3>設定禁用位置</h3><p>按「禁位設定」，再點選要禁用的位置再次點選可解除禁用，按同一按鈕或 Escape 結束設定。</p><p>禁位上的座號會移至「未安排」拖移與隨機排位都會避開禁位。</p></li>
+        <li><h3>備份與匯入</h3><p>按「匯出配置」下載 JSON 檔保存座號、位置與禁位設定之後可透過「匯入配置」還原。</p><p>自動儲存僅限目前瀏覽器；換裝置前請先匯出備份。</p></li>
+        <li><h3>取消安排與復原</h3><p>選取座位後按 Delete 或 Backspace，或對座位按滑鼠右鍵，可將座號移至「未安排」。</p><p>按「復原」撤銷上一步；按 Escape 取消選取。</p></li>
+      </ol>
+    </dialog>
+    <script>import '../lib/app';</script>
+	</body>
+</html>
